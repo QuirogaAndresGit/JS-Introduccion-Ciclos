@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ciclos for y while</title>
+<style>
+body{max-width:850px;margin:5vh auto;padding:0 5%;font:16px/1.5 system-ui;color:#132e44;background:#f3f7fa}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+button{font:inherit;text-align:left;padding:9px 13px;color:#114b54;background:white;border:1px solid #bfd4dc;border-radius:7px;cursor:pointer}
+button:hover,button:focus{background:#096b69;color:white}
+pre{background:#132e44;color:#f0fffa;border-radius:10px;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:100px}
+</style>
+<main>
+<h1>Ciclos for y while</h1>
+<p>Elige un ejercicio. También puedes ver los resultados en la consola (F12).</p><nav><button onclick="iniciar(1)">1. Entrenamiento</button>
+<button onclick="iniciar(2)">2. Batería del robot</button></nav>
+<h2>Resultados</h2>
+<pre id="salida" aria-live="polite"></pre>
+</main>
+<script>
+const salida = document.getElementById("salida")
+const imprimir = console.log.bind(console)
+console.log = function (...datos) {
+    imprimir(...datos)
+    salida.textContent += datos.map(d => typeof d === "object" ? JSON.stringify(d) : d).join(" ") + "\n"
+}
+function iniciar(n) {
+    salida.textContent = "Ejercicio " + n + "\n\n"
+    try {
+        window["ejercicio" + n]()
+    } catch (error) {
+        if (error.message !== "Cancelado") throw error
+        salida.textContent += "Ejercicio cancelado."
+    }
+}
+</script>
+<script src="ejercicios.js"></script>
+</html>
